@@ -8,6 +8,8 @@ license: "MIT"
 # 接入知识索引
 
 - [从零接入](README.md) - 安装依赖、在项目中保存凭据并验证连接。
+- [English README](README.en.md) - Follow the Windows setup and verify the MCP connection.
+- [交给 Windows Codex 安装](codex-windows.md) - 复用从环境检查到握手验收的操作指引。
 - [排障](troubleshooting.md) - 按加载配置、缺少凭据或网关拒绝定位问题。
 - [实测记录](verification.md) - 查看 Windows 环境、验收方法和观测结果。
 - [云蝠官方插件](vendor/index.md) - 获取官方原件并核对版本和完整性。

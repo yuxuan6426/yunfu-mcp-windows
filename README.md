@@ -1,8 +1,8 @@
 ---
 type: "Runbook"
-title: "云蝠 MCP · Windows Codex"
-description: "在 Windows 上配置并验证云蝠 MCP。"
-tags: ["Windows", "Codex", "MCP"]
+title: "云蝠 MCP"
+description: "Windows 安装与验收"
+tags: ["MCP"]
 ---
 
 # 云蝠 MCP × Windows Codex

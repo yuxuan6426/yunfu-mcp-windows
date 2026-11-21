@@ -1,8 +1,8 @@
 ---
 type: "Runbook"
-title: "Yunfu MCP · Windows Codex"
-description: "Set up and verify Yunfu MCP on Windows."
-tags: ["Windows", "Codex", "MCP"]
+title: "Yunfu MCP"
+description: "Windows setup"
+tags: ["MCP"]
 ---
 
 # Yunfu MCP × Windows Codex

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把云蝠 MCP 接入 Windows 上的 Codex</title>
+<meta name="description" content="第一次安装、换电脑或已有配置时，先弄清哪些文件要建、哪些要保留。按清单接入云蝠，再用握手和工具目录判断 Codex 是否准备就绪。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M18 4H4v23h14M17 10h13v20H17z" stroke="var(--ink)" stroke-width="1.8"/><path d="M9 17h15m-5-5 5 5-5 5" stroke="var(--accent)" stroke-width="2.5"/></svg><span>Yunfu MCP</span></a>
+<div class="links"><a href="#plan"><span lang="zh-CN" class="zh">接入清单</span><span lang="en" class="en">Plan</span></a><a href="#judge"><span lang="zh-CN" class="zh">判断回执</span><span lang="en" class="en">Results</span></a><a href="#install"><span lang="zh-CN" class="zh">本机复核</span><span lang="en" class="en">Setup</span></a><a href="#find"><span lang="zh-CN" class="zh">排障</span><span lang="en" class="en">Reference</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/yunfu-mcp-windows" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell yu-top" id="plan">
+ <div class="yu-intro">
+  <span class="eyebrow">Yunfu MCP　/　Windows + Codex</span>
+  <h1><span lang="zh-CN" class="zh">这台电脑，</span><span lang="en" class="en">Bring Yunfu MCP</span><br><span lang="zh-CN" class="zh">怎么接入云蝠？</span><span lang="en" class="en">to a Windows PC</span></h1>
+  <p class="lede"><span lang="zh-CN" class="zh">把云蝠工具接到同事的 Codex 上，先看项目里有什么。选出两份文件的状态，拿到一张保留原设置的接入清单。</span><span lang="en" class="en">Setting up Yunfu tools in a teammate’s Codex workspace? Choose which files are already in the project. Get a checklist that preserves the existing setup.</span></p>
+  <div class="yu-files">
+   <div>
+    <span class="yu-index">01</span>
+    <div><b>.codex/config.toml</b><p><span lang="zh-CN" class="zh">项目配置</span><span lang="en" class="en">Project settings</span></p></div>
+    <div class="yu-toggle" role="group" aria-label=".codex/config.toml"><button data-field="config" data-flag="0"><span lang="zh-CN" class="zh">还没有</span><span lang="en" class="en">Missing</span></button><button data-field="config" data-flag="1"><span lang="zh-CN" class="zh">已有</span><span lang="en" class="en">Present</span></button></div>
+   </div>
+   <div>
+    <span class="yu-index">02</span>
+    <div><b>.env</b><p><span lang="zh-CN" class="zh">项目凭据文件</span><span lang="en" class="en">Credential file</span></p></div>
+    <div class="yu-toggle" role="group" aria-label=".env"><button data-field="env" data-flag="0"><span lang="zh-CN" class="zh">还没有</span><span lang="en" class="en">Missing</span></button><button data-field="env" data-flag="1"><span lang="zh-CN" class="zh">已有</span><span lang="en" class="en">Present</span></button></div>
+   </div>
+  </div>
+  <p class="yu-quiet"><span lang="zh-CN" class="zh">这里只做演练。页面不访问电脑文件，不接收密钥。拿不准文件状态时，先做</span><span lang="en" class="en">Rehearsal only. This page has no file or key input. Unsure which files exist? Start with the</span> <a href="#install"><span lang="zh-CN" class="zh">只读检查</span><span lang="en" class="en">read-only check</span> ↓</a></p>
+ </div>
+ <article class="yu-paper" aria-live="polite">
+  <div class="yu-spread"><span class="yu-caption"><span lang="zh-CN" class="zh">接入单</span><span lang="en" class="en">Setup checklist</span>　/　<span id="yuNo"></span></span><span>saas</span></div>
+  <figure class="yu-map sheet">
+   <svg viewBox="0 0 400 108" fill="none" role="img" data-label="配置与凭据文件进入项目工作区，授权后单独验证连接|Two project files feed a workspace. A connection needs separate approval.">
+    <g stroke="currentColor" stroke-width="2">
+     <path d="M14 9H73l10 10v28H14zM73 9v10h10M14 61h58l11 11v26H14zM72 61v11h11" fill="var(--paper)"/>
+     <path d="M83 28h36v52H83M119 54h40m-8-8 8 8-8 8"/>
+     <path d="M161 26h33l9 10h46v50h-88Z" fill="var(--paper)"/>
+     <path d="M162 44h86M250 55h65" stroke-dasharray="5 5"/>
+     <circle cx="351" cy="54" r="34" fill="var(--paper)"/>
+     <path d="M346 46l-9 9 9 9m11-18 9 9-9 9"/>
+    </g>
+    <g fill="currentColor" font-family="Consolas,monospace" font-size="15" text-anchor="middle">
+     <text x="47" y="34">TOML</text><text x="47" y="85">.env</text><text x="205" y="70">Codex</text>
+    </g>
+    <g stroke="var(--accent)" stroke-width="2.5" fill="var(--paper)"><circle id="cfgPin" cx="119" cy="28" r="6"/><circle id="envPin" cx="119" cy="80" r="6"/>
+     <rect x="274" y="50" width="18" height="15" rx="2"/><path d="M278 50v-6a5 5 0 0 1 10 0v6"/></g>
+   </svg>
+  </figure>
+  <h2 id="yuAction"></h2>
+  <ol id="yuChecklist"></ol>
+  <div class="actions"><button id="yuCopy" class="cta primary"><span lang="zh-CN" class="zh">复制接入单</span><span lang="en" class="en">Copy checklist</span></button><button id="yuSave" class="textlink"><span lang="zh-CN" class="zh">下载 Markdown</span><span lang="en" class="en">Save Markdown</span> ↓</button></div>
+  <details><summary><span lang="zh-CN" class="zh">对照只读预览结果</span><span lang="en" class="en">Compare the preview JSON</span></summary><pre id="yuJson"></pre></details>
+ </article>
+</section>
+<section id="judge" class="yu-verdict">
+ <div class="shell breath">
+  <div class="end-title">
+   <div><span class="eyebrow"><span lang="zh-CN" class="zh">离线演练　/　六种回执</span><span lang="en" class="en">Offline rehearsal　/　Six outcomes</span></span>
+   <h2><span lang="zh-CN" class="zh">看到工具名，</span><span lang="en" class="en">A list of tools.</span><br><span lang="zh-CN" class="zh">就算连上了吗？</span><span lang="en" class="en">Are we connected?</span></h2></div>
+   <p><span lang="zh-CN" class="zh">试试只保留目录，拿掉握手证据。切换六份合成数据，看看验证程序在哪一步停下，以及下一步查什么。</span><span lang="en" class="en">Try removing the handshake evidence while keeping the tool catalog. Switch between six synthetic records to see where verification stops and what to check next.</span></p>
+  </div>
+  <div class="yu-scenarios" role="group" data-label="选择一种模拟结果|Choose a synthetic result">
+   <button data-ycase="handshake"><span lang="zh-CN" class="zh">缺握手证据</span><span lang="en" class="en">No handshake</span></button><button data-ycase="server"><span lang="zh-CN" class="zh">找不到服务</span><span lang="en" class="en">No server</span></button><button data-ycase="discovery"><span lang="zh-CN" class="zh">发现报错</span><span lang="en" class="en">Discovery error</span></button><button data-ycase="format"><span lang="zh-CN" class="zh">格式异常</span><span lang="en" class="en">Bad format</span></button><button data-ycase="empty"><span lang="zh-CN" class="zh">空目录</span><span lang="en" class="en">Empty list</span></button><button data-ycase="ready"><span lang="zh-CN" class="zh">目录可用</span><span lang="en" class="en">Ready</span></button>
+  </div>
+  <div class="yu-board">
+   <div class="yu-run">
+    <div class="yu-spread"><b>mcpServerStatus/list</b><span><span lang="zh-CN" class="zh">模拟</span><span lang="en" class="en">Sample</span></span></div>
+    <ol id="yuSteps"></ol>
+    <details><summary><span lang="zh-CN" class="zh">看原始输入和判定</span><span lang="en" class="en">View input and verdict</span></summary><pre id="yuReceipt"></pre></details>
+   </div>
+   <div class="yu-diag" aria-live="polite">
+    <span id="yuReason"></span><h3 id="yuName"></h3>
+    <p id="yuWhy"></p><p id="yuNext"></p>
+    <div class="actions"><button class="textlink" data-task="discovery"><span lang="zh-CN" class="zh">查判定依据</span><span lang="en" class="en">See the classifier</span> ↘</button><a href="offline.json" download="yunfu-offline.json"><span lang="zh-CN" class="zh">取回放数据</span><span lang="en" class="en">Save fixtures</span> ↓</a></div>
+   </div>
+  </div>
+  <aside class="yu-history"><b>2026.11.21</b><p><span lang="zh-CN" class="zh">此前在 Windows 上的真实验收发现过 83 个工具。每个账户可用的工具会变化，本页只用两个虚构工具解释判定过程。</span><span lang="en" class="en">An earlier Windows connection found 83 tools. Access varies by account. The rehearsal uses two fictional tools to illustrate the checks.</span></p><a href="https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/verification.md"><span lang="zh-CN" class="zh">看历史记录</span><span lang="en" class="en">Dated evidence</span> ↗</a></aside>
+ </div>
+</section>
+<section class="shell breath" id="install">
+ <div class="end-title">
+  <div><span class="eyebrow">Node.js 24　/　Git　/　PowerShell</span><h2><span lang="zh-CN" class="zh">在目标电脑上复核</span><span lang="en" class="en">Check the target PC</span></h2></div>
+  <p><span lang="zh-CN" class="zh">下面的命令用于全新目录。已有仓库时直接从项目根目录运行后两行。预览和回放都无需登录或联网。</span><span lang="en" class="en">For a fresh directory, start at the top. In an existing checkout, run just the last two lines at the root. Preview and replay work offline without sign-in.</span></p>
+ </div>
+ <div class="yu-command">
+  <pre id="yuCode">git clone https://github.com/yuxuan6426/yunfu-mcp-windows.git
+cd yunfu-mcp-windows
+node scripts/setup.mjs --plan
+node scripts/replay.mjs</pre>
+  <div><button id="yuLocal"><span lang="zh-CN" class="zh">只复制后两行</span><span lang="en" class="en">Copy last two lines</span></button><button class="textlink" id="yuFull"><span lang="zh-CN" class="zh">复制全部</span><span lang="en" class="en">Copy all four</span></button></div>
+ </div>
+ <div class="yu-guide">
+  <div><h3><span lang="zh-CN" class="zh">01　核对文件</span><span lang="en" class="en">01　Review files</span></h3><p><span lang="zh-CN" class="zh">把预览中的 config 和 env 与接入单核对。已有配置需要人工审阅，检查路径后再决定是否合并。</span><span lang="en" class="en">Check config and env against your checklist. Review existing settings and paths before deciding whether to merge.</span></p><button class="textlink" data-prompt="plan"><span lang="zh-CN" class="zh">复制只读复核任务</span><span lang="en" class="en">Copy a read-only task</span> ↗</button></div>
+  <div><h3><span lang="zh-CN" class="zh">02　确认授权</span><span lang="en" class="en">02　Get approval</span></h3><p><span lang="zh-CN" class="zh">确认可以修改项目后再初始化。用户自己登录、审核工作区，并在本机填写密钥。</span><span lang="en" class="en">Initialize only after approval to edit the project. The user signs in, reviews trust and enters the key locally.</span></p><a id="yuInstall"></a></div>
+  <div><h3><span lang="zh-CN" class="zh">03　验证连接</span><span lang="en" class="en">03　Check the connection</span></h3><p><span lang="zh-CN" class="zh">用户同意连接后再做实际验收。回报握手、工具数和待办事项。通话、短信等操作另行授权。</span><span lang="en" class="en">Verify live access only with permission. Report handshake status, tool count and next steps. Calls and messages need separate approval.</span></p><a href="https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/troubleshooting.md"><span lang="zh-CN" class="zh">按现象排障</span><span lang="en" class="en">Troubleshooting (中文)</span> ↗</a></div>
+ </div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/yunfu-mcp-windows">README</a></p></noscript>
+</body></html>

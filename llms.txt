@@ -1,0 +1,15 @@
+# yunfu-mcp-windows
+
+> Set up Yunfu MCP for Codex on a new PC or in an existing workspace. See which files to create or keep, then check the handshake and tool catalog.
+
+- [Repository](https://github.com/yuxuan6426/yunfu-mcp-windows)
+- [中英文任务指南](https://yuxuan6426.github.io/yunfu-mcp-windows/)
+- [English guide](https://yuxuan6426.github.io/yunfu-mcp-windows/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/yunfu-mcp-windows/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/yunfu-mcp-windows/agent.json)
+- [Extended context](https://yuxuan6426.github.io/yunfu-mcp-windows/llms-full.txt)
+
+第一次安装、换电脑或已有配置时，先弄清哪些文件要建、哪些要保留。按清单接入云蝠，再用握手和工具目录判断 Codex 是否准备就绪。
+
+Node.js 24 · node scripts/reuse.mjs list · node scripts/reuse.mjs show plan
+只做离线检查。不要读取或输出密钥、改动项目配置、授予信任、连接服务或执行业务操作。 Use offline checks only. Leave keys, settings and project trust untouched. Do not connect to services or invoke business tools.

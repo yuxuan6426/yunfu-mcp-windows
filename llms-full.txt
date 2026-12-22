@@ -1,0 +1,63 @@
+# yunfu-mcp-windows
+
+> Set up Yunfu MCP for Codex on a new PC or in an existing workspace. See which files to create or keep, then check the handshake and tool catalog.
+
+- [Repository](https://github.com/yuxuan6426/yunfu-mcp-windows)
+- [中英文任务指南](https://yuxuan6426.github.io/yunfu-mcp-windows/)
+- [English guide](https://yuxuan6426.github.io/yunfu-mcp-windows/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/yunfu-mcp-windows/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/yunfu-mcp-windows/agent.json)
+- [Extended context](https://yuxuan6426.github.io/yunfu-mcp-windows/llms-full.txt)
+
+第一次安装、换电脑或已有配置时，先弄清哪些文件要建、哪些要保留。按清单接入云蝠，再用握手和工具目录判断 Codex 是否准备就绪。
+
+Node.js 24 · node scripts/reuse.mjs list · node scripts/reuse.mjs show plan
+只做离线检查。不要读取或输出密钥、改动项目配置、授予信任、连接服务或执行业务操作。 Use offline checks only. Leave keys, settings and project trust untouched. Do not connect to services or invoke business tools.
+
+## plan · 预览要创建和保留的文件 / Preview project file changes
+
+[scripts/setup.mjs](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/scripts/setup.mjs#L43)
+node scripts/reuse.mjs show plan
+预览只看文件状态，不读取现有配置或凭据内容。 The preview checks file states without reading existing settings or credentials.
+新项目返回 create 与 create-blank。written 和 credentialsChecked 均为 false。 New projects return create and create-blank. Both written and credentialsChecked are false.
+
+## merge · 保留已有设置并检查合并点 / Review a merge without replacing local settings
+
+[codex-windows.md](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/codex-windows.md#L50)
+node scripts/reuse.mjs show merge
+生成的配置段随项目位置而变。配置有差异时初始化会停止。 A generated TOML snippet depends on the project location. Setup stops on a conflict.
+保留已有配置和 .env。确认只存在一个正确的项目级 saas 段。 Keep existing settings and .env. Review one project-local saas entry.
+
+## discovery · 区分握手、工具发现和空目录 / Separate initialization from tool discovery
+
+[scripts/discovery.mjs](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/scripts/discovery.mjs#L6)
+node scripts/reuse.mjs show discovery
+判定函数分别检查目标服务、能力对象、发现错误和工具结构。 The classifier checks the selected server, capabilities, discovery errors and tool structure.
+仅 ready 返回 2，其他五种 count 为 null。未与平台握手。 Only ready returns 2. The other five counts are null. No live handshake occurs.
+
+## stop · 定位登录与配置问题 / Locate setup and sign-in issues
+
+[troubleshooting.md](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/troubleshooting.md#L15)
+node scripts/reuse.mjs show stop
+先区分配置加载、认证和发现阶段。已有地址记录带有日期。 Distinguish setup, authentication and discovery. Endpoint observations are dated.
+配置问题先核对项目和信任范围，凭据由用户在本机管理。 Check the project and trust scope for configuration issues. The user manages credentials locally.
+
+## history · 核对 83 个工具的出处 / Trace the observation of 83 tools
+
+[verification.md](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/verification.md#L31)
+node scripts/reuse.mjs show history
+原始记录覆盖两个 Windows 路径，工具数量取决于当时的账户。 The historical test covered two Windows paths. The tool count belonged to that account.
+83 是 2026 年 11 月 21 日的观测值。离线样例不代表当前服务状态。 83 was observed on November 21, 2026. The fixtures cannot establish current service status.
+
+## verify · 复跑离线回归和文档检查 / Repeat offline tests and check the knowledge bundle
+
+[tests/offline.test.mjs](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/tests/offline.test.mjs#L104)
+node scripts/reuse.mjs show verify
+自动测试使用临时目录和空白模板，结束后清理。 The tests use disposable directories and blank templates, then clean up.
+检查文件保留、错误参数和回执判定，知识包检查应返回 0。 Check file preservation, invalid flags and discovery. The bundle checker should exit 0.
+
+初始化和验收程序在 scripts。四份计划和六份模拟回执见 examples/offline.json。2026 年 11 月 21 日的真实握手另见 verification.md。 The scripts directory holds setup and verification code. See examples/offline.json for four plans and six synthetic results. The November 21, 2026 live test is recorded in verification.md.
+
+页面只演示文件状态和样例结果。真实连接需在目标电脑上单独授权，工具数量随账户而变。 The page uses file states and sample results. A live check needs separate authorization on the target computer. Tool counts depend on access.
+
+本仓代码按 MIT 许可发布。云蝠官方插件请从原渠道取得。 Project code uses MIT. Obtain the vendor plugin directly from its publisher.

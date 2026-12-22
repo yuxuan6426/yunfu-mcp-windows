@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "source": "offline fixtures",
+  "plans": [
+    {
+      "id": "new",
+      "expected": {
+        "schemaVersion": 1,
+        "mode": "plan",
+        "network": false,
+        "written": false,
+        "config": "create",
+        "env": "create-blank",
+        "credentialsChecked": false,
+        "handshake": "not-tested"
+      }
+    },
+    {
+      "id": "keep",
+      "expected": {
+        "schemaVersion": 1,
+        "mode": "plan",
+        "network": false,
+        "written": false,
+        "config": "review",
+        "env": "preserve",
+        "credentialsChecked": false,
+        "handshake": "not-tested"
+      }
+    },
+    {
+      "id": "missing",
+      "expected": {
+        "schemaVersion": 1,
+        "mode": "plan",
+        "network": false,
+        "written": false,
+        "config": "review",
+        "env": "create-blank",
+        "credentialsChecked": false,
+        "handshake": "not-tested"
+      }
+    },
+    {
+      "id": "moved",
+      "expected": {
+        "schemaVersion": 1,
+        "mode": "plan",
+        "network": false,
+        "written": false,
+        "config": "create",
+        "env": "preserve",
+        "credentialsChecked": false,
+        "handshake": "not-tested"
+      }
+    }
+  ],
+  "statuses": [
+    {
+      "id": "server",
+      "input": {
+        "data": []
+      },
+      "expected": {
+        "ready": false,
+        "reason": "server",
+        "count": null
+      }
+    },
+    {
+      "id": "handshake",
+      "input": {
+        "data": [
+          {
+            "name": "saas",
+            "serverCapabilities": null,
+            "tools": {
+              "alpha": {
+                "name": "alpha"
+              },
+              "beta": {
+                "name": "beta"
+              }
+            },
+            "toolsError": null
+          }
+        ]
+      },
+      "expected": {
+        "ready": false,
+        "reason": "handshake",
+        "count": null
+      }
+    },
+    {
+      "id": "discovery",
+      "input": {
+        "data": [
+          {
+            "name": "saas",
+            "serverCapabilities": {
+              "tools": {}
+            },
+            "tools": {
+              "alpha": {
+                "name": "alpha"
+              },
+              "beta": {
+                "name": "beta"
+              }
+            },
+            "toolsError": "sample error"
+          }
+        ]
+      },
+      "expected": {
+        "ready": false,
+        "reason": "discovery",
+        "count": null
+      }
+    },
+    {
+      "id": "format",
+      "input": {
+        "data": [
+          {
+            "name": "saas",
+            "serverCapabilities": {
+              "tools": {}
+            },
+            "tools": "sample",
+            "toolsError": null
+          }
+        ]
+      },
+      "expected": {
+        "ready": false,
+        "reason": "format",
+        "count": null
+      }
+    },
+    {
+      "id": "empty",
+      "input": {
+        "data": [
+          {
+            "name": "saas",
+            "serverCapabilities": {
+              "tools": {}
+            },
+            "tools": {},
+            "toolsError": null
+          }
+        ]
+      },
+      "expected": {
+        "ready": false,
+        "reason": "empty",
+        "count": null
+      }
+    },
+    {
+      "id": "ready",
+      "input": {
+        "data": [
+          {
+            "name": "saas",
+            "serverCapabilities": {
+              "tools": {}
+            },
+            "tools": {
+              "alpha": {
+                "name": "alpha"
+              },
+              "beta": {
+                "name": "beta"
+              }
+            },
+            "toolsError": null
+          }
+        ]
+      },
+      "expected": {
+        "ready": true,
+        "reason": "ready",
+        "count": 2
+      }
+    }
+  ]
+}

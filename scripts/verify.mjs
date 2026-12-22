@@ -2,6 +2,18 @@ import { spawn, spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { discovery } from './discovery.mjs';
+
+const options = process.argv.slice(2);
+const help = 'node scripts/verify.mjs [--trust-workspace] (live connection) or --help (offline). Review project trust and allow the connection first.';
+if (options.length === 1 && ['--help', '-h'].includes(options[0])) {
+  console.log(help);
+  process.exit(0);
+}
+if (options.length && !(options.length === 1 && options[0] === '--trust-workspace')) {
+  console.error(help);
+  process.exit(2);
+}
 
 const cwd = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const helper = fileURLToPath(new URL('../.codex/cloudbat-headers.mjs', import.meta.url));
@@ -42,6 +54,10 @@ lines.on('line', line => {
     rejectPending(new Error('Codex app-server returned an invalid message.'));
     return;
   }
+  if (!message || typeof message !== 'object' || Array.isArray(message)) {
+    rejectPending(new Error('Codex app-server returned an invalid message.'));
+    return;
+  }
   const receiver = pending.get(message.id);
   if (!receiver) return;
   pending.delete(message.id);
@@ -50,6 +66,7 @@ lines.on('line', line => {
 });
 function rejectPending(error) {
   for (const receiver of pending.values()) receiver.reject(error);
+  pending.clear();
 }
 child.once('error', () => rejectPending(new Error('Check codex.exe is installed and on PATH.')));
 child.once('exit', () => rejectPending(new Error('Codex app-server exited.')));
@@ -64,7 +81,7 @@ try {
   send({ method: 'initialized' });
   const { config } = await request('config/read', { cwd, includeLayers: false });
   const saas = config.mcp_servers?.saas;
-  if (saas?.url !== 'https://ai.telrobot.top/cli/mcp' || !saas.http_headers_helper ||
+  if (saas?.enabled === false || saas?.url !== 'https://ai.telrobot.top/cli/mcp' || !saas.http_headers_helper ||
       saas.bearer_token_env_var || saas.env_http_headers || saas.http_headers) {
     throw new Error('Check the workspace configuration and project trust for the saas server.');
   }
@@ -75,12 +92,11 @@ try {
   const status = await request('mcpServerStatus/list', {
     threadId: thread.id, serverName: 'saas', detail: 'toolsAndAuthOnly',
   });
-  const server = status.data?.find(item => item.name === 'saas');
-  const count = Object.keys(server?.tools ?? {}).length;
-  if (!server?.serverCapabilities || server.toolsError || !count) {
-    throw new Error('Handshake or tool discovery failed. See the troubleshooting guide.');
+  const result = discovery(status);
+  if (!result.ready) {
+    throw new Error('Check ' + result.reason + ' in the troubleshooting guide.');
   }
-  console.log('saas: initialized, ' + count + ' tools discovered.');
+  console.log('saas: initialized, ' + result.count + ' tools discovered.');
 } catch (error) {
   console.error('Verification failed at ' + phase + '. ' + error.message);
   process.exitCode = 1;

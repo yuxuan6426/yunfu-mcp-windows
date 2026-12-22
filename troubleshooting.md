@@ -19,7 +19,22 @@ sources:
 
 如需把截图中的「Bearer 令牌环境变量」填进自定义 MCP 表单，该字段填变量名，Codex 从启动进程的环境取值。项目方案使用 `http_headers_helper` 读取 `.env`。合并配置时让同一个 `saas` 段只配置这一种认证方式，避免其他认证字段优先。[^config]
 
+## 按回执定位
+
+本地可运行 `node scripts/replay.mjs` 对照六个[合成回执](examples/offline.json)。真实验收用同一个[判定函数](scripts/discovery.mjs)。工具数只有在收到有效的非空目录后才作为验收结果显示。
+
+| reason | 下一步 |
+| --- | --- |
+| `server` | 没有唯一的 `saas` 记录。核对工作区、启用状态与项目配置。 |
+| `handshake` | 未取得初始化能力对象。核对凭据来源、项目授权和连接。 |
+| `discovery` | 服务报告工具发现错误。先处理发现错误，保留已有设置。 |
+| `format` | 工具目录格式异常。核对客户端版本和协议结构，不打印原始回执。 |
+| `empty` | 工具目录为空。核对账号权限和实际提供的工具。 |
+| `ready` | 初始化和工具发现均有证据。仍需逐项确认后续业务操作的权限。 |
+
+## 移动项目
+
 移动仓库后，运行 `node scripts/setup.mjs --print-config` 查看新位置对应的配置，并更新 `saas` 段的脚本路径。
 
-[^config]: [Codex 配置参考](<https://learn.chatgpt.com/docs/config-file/config-reference>)。
+[^config]: [Codex 配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)。
 [^evidence]: [本机实测记录](verification.md)。

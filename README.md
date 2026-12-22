@@ -7,7 +7,44 @@ tags: ["MCP"]
 
 # 云蝠 MCP × Windows Codex
 
-让 Windows 上的 Codex 连接云蝠智能。将此仓库发给目标设备上的 Codex，即可从环境检查走到握手验证。
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/yunfu-mcp-windows/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="云蝠 MCP 接入 · PLAN   /   4     MCP   /   6">
+</picture>
+
+## 把云蝠 MCP 接入 Windows 上的 Codex
+
+第一次安装、换电脑或已有配置时，先弄清哪些文件要建、哪些要保留。按清单接入云蝠，再用握手和工具目录判断 Codex 是否准备就绪。
+
+**先做一次离线演练**　[选文件状态，生成接入单](https://yuxuan6426.github.io/yunfu-mcp-windows/#plan) · [判断六种回执](https://yuxuan6426.github.io/yunfu-mcp-windows/#judge)
+
+在项目根目录使用 Node.js 24。第一条只看文件状态，第二条读取内置样例。无需登录、安装依赖或填写凭据。
+
+```powershell
+node scripts/setup.mjs --plan
+node scripts/replay.mjs
+```
+
+新项目应显示 `create` 与 `create-blank`。预览不改动文件。六种模拟结果中只有 `ready` 通过，包含两个虚构工具。
+
+<details><summary>复制给 Agent 做离线复核</summary>
+
+> 使用 https://github.com/yuxuan6426/yunfu-mcp-windows 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `node scripts/reuse.mjs show plan`。运行只读预览，解释 config 和 env 两项。无需提供任何路径或文件内容。附上命令、源文件和行号，标明未核实项。只做离线检查。不要读取或输出密钥、改动项目配置、授予信任、连接服务或执行业务操作。
+
+本地检索仅需 Node.js 24，无需联网。
+
+```sh
+node scripts/reuse.mjs list
+node scripts/reuse.mjs show plan
+```
+
+新项目返回 create 与 create-blank。written 和 credentialsChecked 均为 false。 [查看源文件](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/scripts/setup.mjs#L43)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
+</details>
 
 **[交给 Codex 安装](codex-windows.md)** · [实测记录](verification.md) · [排障](troubleshooting.md) · [English](README.en.md)
 
@@ -23,6 +60,8 @@ https://github.com/yuxuan6426/yunfu-mcp-windows
 ```
 
 ## 手动接入
+
+先确认有权修改项目。实际连接服务前，请用户确认目标账户、服务地址和工作区信任。
 
 1. **准备环境。** 安装 Windows 版 Codex、Node.js 24 和 Git。打开 Codex 并登录，再克隆本仓库。
 
@@ -43,7 +82,7 @@ https://github.com/yuxuan6426/yunfu-mcp-windows
    node scripts/verify.mjs
    ```
 
-## 实测结果
+## 2026 年 11 月 21 日的实测记录
 
 ```text
 saas: initialized, 83 tools discovered.

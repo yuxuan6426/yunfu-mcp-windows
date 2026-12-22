@@ -9,7 +9,7 @@ sources:
 
 # 云蝠官方 Codex 插件 v1.0.1
 
-登录[云蝠控制台](<https://agent.ccgpt.net/#/>)，打开「连接 Agent → 接入指南 → Codex → 下载 Plugin ZIP」。版本号也可从归档内的 `plugins/saas/.codex-plugin/plugin.json` 核对。[^console]
+登录[云蝠控制台](https://agent.ccgpt.net/#/)，打开「连接 Agent → 接入指南 → Codex → 下载 Plugin ZIP」。版本号也可从归档内的 `plugins/saas/.codex-plugin/plugin.json` 核对。[^console]
 
 | 项目 | 已核对值 |
 | --- | --- |
@@ -22,4 +22,4 @@ sources:
 
 原件由云蝠提供。包内未载明公开再分发许可，公开仓库通过本页提供获取入口和校验信息。
 
-[^console]: [云蝠控制台](<https://agent.ccgpt.net/#/>)的 Codex 下载入口及通过该入口取得的原始 ZIP。
+[^console]: [云蝠控制台](https://agent.ccgpt.net/#/)的 Codex 下载入口及通过该入口取得的原始 ZIP。

@@ -1,0 +1,19 @@
+{
+  "repository": "yuxuan6426/yunfu-mcp-windows",
+  "homepage": "https://yuxuan6426.github.io/yunfu-mcp-windows/",
+  "description": "Codex-first Windows setup for Yunfu MCP, with reusable OKF instructions",
+  "topics": [
+    "codex",
+    "model-context-protocol",
+    "open-knowledge-format",
+    "windows",
+    "yunfu-mcp",
+    "mcp",
+    "codex-cli",
+    "nodejs",
+    "configuration",
+    "mcp-client",
+    "troubleshooting",
+    "okf"
+  ]
+}

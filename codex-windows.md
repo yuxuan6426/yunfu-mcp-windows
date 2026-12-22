@@ -30,6 +30,17 @@ cd yunfu-mcp-windows
 
 ## 2. 初始化并交接凭据
 
+先在项目根目录做两项离线检查。
+
+```powershell
+node scripts/setup.mjs --plan
+node scripts/replay.mjs
+```
+
+第一条命令按文件状态生成计划。已有配置返回 `review`，即使它与当前模板一致也需要人工核对。已有 `.env` 返回 `preserve`，凭据是否有效仍然未知。预览不读取这两个文件的内容，也不写入文件。第二条只用[合成样例](examples/offline.json)复查判定逻辑。
+
+单独运行 `--help` 查看用法。拼写有误或组合多个选项时，脚本返回退出码 2。获得在该设备写入的授权后再继续。
+
 核对[初始化脚本](scripts/setup.mjs)和[认证脚本](.codex/cloudbat-headers.mjs)，在项目根目录执行：
 
 ```powershell
@@ -47,6 +58,8 @@ YUNFU_MCP_TOKEN=
 目标为流式 HTTP 端点 `https://ai.telrobot.top/cli/mcp`，MCP 名称是 `saas`。见[实测记录](verification.md)。
 
 ## 3. 验收并回报
+
+先确认用户授权连接云蝠。检查当前目录、生成的配置和信任范围。只需看用法时运行 `node scripts/verify.mjs --help`。
 
 ```powershell
 node scripts/verify.mjs

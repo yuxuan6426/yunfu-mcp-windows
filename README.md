@@ -1,104 +1,91 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-zh-light.svg" />
+    <img alt="yunfu-mcp-windows — 云蝠 MCP × Windows Codex 只读规划、本地 Bearer 鉴权与握手验真指南" src="docs/assets/cover-zh-light.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://yuxuan6426.github.io/yunfu-mcp-windows/">在线接入规划台</a> · <a href="codex-windows.md">Codex 安装指南</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi">生生 · Eve of RSI (ASC 2.0 v2.2)</a>
+</p>
+
+<p align="center">
+  <img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B%20Zero--Dep-C2410C?style=flat-square" />
+  <img alt="Windows Codex" src="https://img.shields.io/badge/Target-Windows%20Codex%20MCP-1E3A5F?style=flat-square" />
+  <img alt="Offline Plan & Replay" src="https://img.shields.io/badge/Checks-4%20States%20%C2%B7%206%20Receipts-0F172A?style=flat-square" />
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" />
+</p>
+
 ---
-type: "Runbook"
-title: "云蝠 MCP"
-description: "Windows 安装与验收"
-tags: ["MCP"]
----
 
-# 云蝠 MCP × Windows Codex
+> **「先不改任何文件看清接入计划，再用本地 Bearer 脚本把云蝠 MCP 稳稳接进 Windows Codex。」**
+>
+> **在 Windows 上给 Codex 配置远程流式 HTTPS MCP，最怕覆盖已有配置、把 SaaS API Key 写进受追踪文件，或者中文/空格目录导致握手静默失败。**
 
-[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/yunfu-mcp-windows/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+**`yunfu-mcp-windows`** 用零依赖 Node.js 24+ 将云蝠智能 MCP（`saas`）在 Windows Codex 中的完整接入收束为三步：**`setup.mjs --plan` 只读规划 → 本地 `.env` 注入 `YUNFU_MCP_TOKEN` → `verify.mjs` 流式握手与工具发现**（实测在含中文与空格路径下完成握手并发现 `83 tools`，详见 [verification.md](verification.md)）。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
-  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="云蝠 MCP 接入 · PLAN   /   4     MCP   /   6">
-</picture>
+## 为什么要用它？你能直接获得的 4 个好处
 
-## 把云蝠 MCP 接入 Windows 上的 Codex
+- **1. 担心安装脚本把已有 Codex 配置冲掉 → 只读预览先看计划**
+  `node scripts/setup.mjs --plan` 精确标出新建（`create` / `create-blank`）与保留项，零文件写入、零网络请求。
+- **2. 远程 MCP 令牌容易误提交进 Git → 本地 `.env` + 动态 Bearer 头**
+  本地认证脚本从 `.env` 读取 `YUNFU_MCP_TOKEN` 注入 `Authorization` 请求头，`.env` 与本机生成配置全部被 Git 忽略。
+- **3. 握手报错不知卡在鉴权、网络还是工具列表 → 6 种回执离线模拟**
+  `node scripts/replay.mjs` 内置 6 种回执样例，清晰判定仅 `ready` 放行，配合 [troubleshooting.md](troubleshooting.md) 秒定位故障。
+- **4. 中文或空格目录在 Windows 容易转义出错 → 原生实测通过**
+  已在 Windows 中文及空格工作区完成 `saas: initialized, 83 tools discovered` 实测（工具数随账号权限与平台版本变化）。
 
-第一次安装、换电脑或已有配置时，先弄清哪些文件要建、哪些要保留。按清单接入云蝠，再用握手和工具目录判断 Codex 是否准备就绪。
+## AI-Native 一键接入（复制给 Windows Codex / Coding Agent）
 
-**先做一次离线演练**　[选文件状态，生成接入单](https://yuxuan6426.github.io/yunfu-mcp-windows/#plan) · [判断六种回执](https://yuxuan6426.github.io/yunfu-mcp-windows/#judge)
+```text
+请在这台 Windows 电脑上读取 https://github.com/yuxuan6426/yunfu-mcp-windows 的 AGENTS.md 与 codex-windows.md，先做离线预览与回执复核，再按指引接入云蝠 MCP。
 
-在项目根目录使用 Node.js 24。第一条只看文件状态，第二条读取内置样例。无需登录、安装依赖或填写凭据。
+【执行步骤】
+1. 克隆仓库并保留已有本地配置，先运行只读离线检查（无需联网或凭据）：
+   node scripts/setup.mjs --plan
+   node scripts/replay.mjs
+   node scripts/reuse.mjs show plan
+2. 解释 config 与 env 的规划状态，确认新项目返回 create / create-blank 且 written 与 credentialsChecked 均为 false。
+3. 需要填写 YUNFU_MCP_TOKEN 或授予工作区信任时停下由我在本机完成；就绪后运行 node scripts/verify.mjs 并回报握手结果、工具数量与待完成事项。
+```
+
+## 它是怎么运转的？（本地 Bearer 认证与 MCP 握手闭环）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-zh-light.svg" />
+    <img alt="从 setup --plan 只读规划、本地 .env Bearer 认证到 Windows Codex 流式 HTTPS 握手与 6 种回执判别闭环" src="docs/assets/workflow-zh-light.svg" width="92%" />
+  </picture>
+</p>
+
+1. **只读文件状态规划**：在 [在线接入规划台](https://yuxuan6426.github.io/yunfu-mcp-windows/) 或本机用 `setup.mjs --plan` 核对新建与保留边界。
+2. **本地凭据隔离注入**：用户在根目录 `.env` 填入 `YUNFU_MCP_TOKEN`，认证脚本为 Codex 提供 `Authorization: Bearer` 头连接流式 HTTPS 服务。
+3. **握手与工具发现验真**：执行 `node scripts/verify.mjs` 校验初始化与工具列表，在工作区新开对话即可调用 `saas` MCP。
+
+## 3 分钟亲自上手（Node.js 24+）
 
 ```powershell
+git clone https://github.com/yuxuan6426/yunfu-mcp-windows.git
+cd yunfu-mcp-windows
+
+# 1. 零网络离线规划与 6 种回执模拟
 node scripts/setup.mjs --plan
 node scripts/replay.mjs
+
+# 2. 实际初始化（在本地 .env 填入 YUNFU_MCP_TOKEN 后验证握手）
+node scripts/setup.mjs
+node scripts/verify.mjs
 ```
 
-新项目应显示 `create` 与 `create-blank`。预览不改动文件。六种模拟结果中只有 `ready` 通过，包含两个虚构工具。
+## 文档导航与生态联动
 
-<details><summary>复制给 Agent 做离线复核</summary>
+- **[codex-windows.md](codex-windows.md)** · **[troubleshooting.md](troubleshooting.md)** — Windows Codex 安装条件、已有配置保留与排障手册
+- **[verification.md](verification.md)** · **[index.md](index.md)** · **[vendor/plugin.md](vendor/plugin.md)** — 实测记录、知识索引与官方插件来源
+- **[AGENTS.md](AGENTS.md)** · **[docs/agent.md](docs/agent.md)** · **[agent.json](agent.json)** · **[llms.txt](llms.txt)** — Agent 离线检索与验证入口
+- **生态联动**：在 [ClipSignal](https://github.com/yuxuan6426/clipsignal) 外贸获客工作流中承担云蝠外呼 MCP 接入；跨宿主细胞协议见 **[生生 · Eve of RSI (ASC 2.0 v2.2)](https://github.com/yuxuan6426/eve-of-rsi)**。
 
-> 使用 https://github.com/yuxuan6426/yunfu-mcp-windows 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `node scripts/reuse.mjs show plan`。运行只读预览，解释 config 和 env 两项。无需提供任何路径或文件内容。附上命令、源文件和行号，标明未核实项。只做离线检查。不要读取或输出密钥、改动项目配置、授予信任、连接服务或执行业务操作。
+## 开源协议
 
-本地检索仅需 Node.js 24，无需联网。
-
-```sh
-node scripts/reuse.mjs list
-node scripts/reuse.mjs show plan
-```
-
-新项目返回 create 与 create-blank。written 和 credentialsChecked 均为 false。 [查看源文件](https://github.com/yuxuan6426/yunfu-mcp-windows/blob/main/scripts/setup.mjs#L43)
-
-[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
-
-</details>
-
-**[交给 Codex 安装](codex-windows.md)** · [实测记录](verification.md) · [排障](troubleshooting.md) · [English](README.en.md)
-
-## 复制给 Windows Codex
-
-```text
-请在这台 Windows 电脑上读取此仓库的 codex-windows.md，
-按指引安装并验证云蝠 MCP：
-https://github.com/yuxuan6426/yunfu-mcp-windows
-
-请保留已有配置。需要登录、确认项目可信或填写 SaaS API Key 时，
-由我在本机完成。请回报握手结果、工具数量和待完成事项。
-```
-
-## 手动接入
-
-先确认有权修改项目。实际连接服务前，请用户确认目标账户、服务地址和工作区信任。
-
-1. **准备环境。** 安装 Windows 版 Codex、Node.js 24 和 Git。打开 Codex 并登录，再克隆本仓库。
-
-   ```powershell
-   git clone https://github.com/yuxuan6426/yunfu-mcp-windows.git
-   cd yunfu-mcp-windows
-   ```
-
-2. **初始化并填入凭据。** 运行下方命令，在项目根目录的 `.env` 填写 `YUNFU_MCP_TOKEN`。在 Codex 中打开此目录，经审核后信任工作区。
-
-   ```powershell
-   node scripts/setup.mjs
-   ```
-
-3. **验证连接。** 验证通过后，在此工作区新开对话，使用名为 `saas` 的 MCP。
-
-   ```powershell
-   node scripts/verify.mjs
-   ```
-
-## 2026 年 11 月 21 日的实测记录
-
-```text
-saas: initialized, 83 tools discovered.
-```
-
-Windows 实测完成了 MCP 握手和工具发现，覆盖含中文、空格的目录。83 是测试账号的观测值，工具数量随账号权限和平台版本变化。详见[实测记录](verification.md)。
-
-## 凭据如何使用
-
-```mermaid
-flowchart TD
-    A["工作区 .env"] --> B["本地认证脚本"]
-    B -->|"Authorization 请求头"| C["Windows Codex"]
-    C -->|"流式 HTTPS"| D["云蝠 MCP"]
-```
-
-认证脚本读取本地凭据，由 Codex 向云蝠 MCP 发送 Bearer 请求头。Git 忽略 `.env` 与本机生成的配置。[安装条件与已有配置的处理](codex-windows.md)
-
-[知识索引](index.md) · [官方插件来源](vendor/plugin.md) · [MIT 许可](LICENSE)
+基于 **[MIT License](LICENSE)** 开源。
